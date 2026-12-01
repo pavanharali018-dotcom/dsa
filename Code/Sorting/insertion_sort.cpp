@@ -7,7 +7,7 @@ int main(){
    int arr[n] = {12,3,45,9,22};
    
    for(i=0;i<n;i++){
-    j=i;
+      j=i;
     while(j>0 && arr[j-1]>arr[j]){
         swap(arr[j-1],arr[j]);
         j--;
