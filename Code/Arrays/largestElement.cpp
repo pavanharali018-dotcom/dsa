@@ -11,3 +11,11 @@ int largestElement(vector<int>&arr){
     }
     return largest;
 }
+
+int main(){
+    vector<int> arr = {3, 2, 1, 5, 4};
+
+    cout << largestElement(arr);
+
+    return 0;
+}
