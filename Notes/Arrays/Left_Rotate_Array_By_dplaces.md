@@ -57,3 +57,15 @@ void leftRotate(vector<int>& arr, int d) {
 - Always do `d = d % n` first, since `d` can be larger than `n`.
 - Shift in the left-to-right direction, or you overwrite elements you still need.
 - The temp array holds the first `d` elements so they aren't lost during the shift.
+
+
+//LeetCode 189 Right rotate by k places trick 
+## Remember
+- Right rotate by `k` is the same as left rotate by `n-k`, so you can reuse the left-rotate pattern.
+- Both use the same trick: split into two blocks, reverse each block, then reverse the whole array.
+- Which block goes first in the split is the only difference:
+  - Left rotate by `d`: reverse the first `d`, then the rest (`n-d`), then all.
+  - Right rotate by `k`: reverse the last `k`, then the first `n-k`, then all.
+- Always do `k = k % n` first, since `k` can be larger than `n`.
+- Each reverse must cover its own exact block. A wrong boundary (like the first `k` instead of the first `n-k`) breaks the answer, and it only looks right when `k == n-k`.
+- Check your boundaries by dry-running a case where `k != n-k` (for example `n=7, k=3`), not an even split.
