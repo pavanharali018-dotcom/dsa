@@ -29,3 +29,40 @@ int missingNumber(vector<int>& nums) {
     return -1;   // never reached for valid input
 }
 ```
+
+### Optimal (sum formula)
+- Idea: the sum of `0..n` is `n*(n+1)/2`. Subtract the actual sum of the array, and what remains is the missing number.
+- Time: O(n), Space: O(1)
+
+## Dry run
+`nums = [3,0,1]`, `n = 3`
+
+| quantity | value |
+|----------|-------|
+| expectedSum = 3*4/2 | 6 |
+| actualSum = 3+0+1 | 4 |
+| missing = 6 - 4 | 2 |
+
+Answer: 2
+
+## Code (optimal)
+```cpp
+class Solution {
+public:
+    int missingNumber(vector<int>& nums) {
+        int n = nums.size();
+        int actualSum = 0;
+        int expectedSum = (n * (n + 1)) / 2;
+        for (int i = 0; i < n; i++) {
+            actualSum += nums[i];
+        }
+        return expectedSum - actualSum;
+    }
+};
+```
+
+## Remember
+- The range is `0..n` and the array has `n` elements, so the formula uses `n`, not `n-1`.
+- For the `1..N` version (array of `N-1` elements), use `N*(N+1)/2` with `N = nums.size() + 1`.
+- `n * (n + 1)` can overflow `int` for very large `n`. It is safe within LeetCode's limits, but use `long long` if `n` could be huge.
+- This works because exactly one number is missing and all numbers are distinct.
